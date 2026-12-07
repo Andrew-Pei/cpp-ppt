@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第5周 · if：程序的十字路口 · 初一C++</title>
+<title>第5周 · 多分支与逻辑运算 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,24 +45,27 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>if：<br>程序的十字路口</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 5 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>% 取余很常用</li><li>整数相除会丢掉小数</li><li>比较的结果是真 / 假</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解程序为什么要"做选择"</li><li>掌握 if 和 if-else 语法</li><li>写出第一个分支程序</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>生活里到处是选择</h2><ul class="points"><li>下雨 → 带不带伞？考好了 → 有没有奖励？</li><li>程序也一样：<b>如果条件满足，就做某件事</b></li><li>这就是"分支"——程序的十字路口</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>if 语法</h2><ul class="points"><li>条件为真，才执行大括号里的内容</li><li>条件外面是圆括号，语句块是大括号</li></ul><pre>int score;
-cin &gt;&gt; score;
-
-if (score &gt;= 60) {
-    cout &lt;&lt; &quot;及格啦！&quot;;
-}</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>if-else：两条路必走其一</h2><ul class="points"><li>条件真走 if，条件假走 else</li><li>不可能两条都走，也不可能都不走</li></ul><pre>if (score &gt;= 60) {
-    cout &lt;&lt; &quot;及格&quot;;
+<section class="slide cover"><div class="rule"></div><h1>多分支与逻辑运算</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 5 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>if 条件为真才执行</li><li>if-else 两条路必走其一</li><li>== 是判断，= 是赋值</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>会用 else if 处理多档情况</li><li>会用 && || ! 组合条件</li><li>了解 switch（拓展）</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>if-else 不够用了</h2><ul class="points"><li>成绩等级有 A / B / C / D 四档</li><li>一层 if-else 只能二选一</li><li>需要"如果…再否则如果…"——多分支</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>else if：从上往下排好队</h2><ul class="points"><li>从上往下依次判断，<b>命中一个就停</b></li><li>顺序不能乱：范围从大到小（或从小到大）排</li><li>最后的 else 兜底</li></ul><pre>if (score &gt;= 90) {
+    cout &lt;&lt; &quot;A&quot;;
+} else if (score &gt;= 80) {
+    cout &lt;&lt; &quot;B&quot;;
+} else if (score &gt;= 60) {
+    cout &lt;&lt; &quot;C&quot;;
 } else {
-    cout &lt;&lt; &quot;继续努力&quot;;
+    cout &lt;&lt; &quot;D&quot;;
 }</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>两个高频错误</h2><ul class="points"><li><code>if (a = 5)</code> 错！这是赋值；<code>if (a == 5)</code> 才是判断</li><li><code>if (...);</code> 条件后多写了分号，大括号就被"甩掉"了</li><li>报错看不懂？先检查这两个地方</li></ul></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入考试成绩，≥60 输出"及格"，否则输出"继续努力"</li><li>加分：及格时多输出一句"恭喜恭喜"</li><li>故意把 == 写成 =，看看会发生什么</li></ul><div class="box"><span class="lb">提示</span>先写好 if-else 的框架，再往里填输出语句；大括号成对写，缩进对齐。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>if：条件为真才执行</li><li>if-else：两条路必走其一</li><li>== 判断，= 赋值</li></ul><div class="box"><span class="lb">下节预告</span>第 6 周《多分支：else if 与 switch》</div></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>逻辑运算符：组合条件</h2><ul class="points"><li><code>&amp;&amp;</code> 并且：两个条件都要真</li><li><code>||</code> 或者：有一个真就行</li><li><code>!</code> 取反：真假颠倒</li><li>例：<code>score >= 60 &amp;&amp; score &lt; 80</code></li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>switch：按"值"分流</h2><ul class="points"><li>适合按选项数字分流，比如游戏菜单</li><li><code>case</code> 和 <code>break</code> 成对出现，忘了 break 会"穿"到下一格</li></ul><pre>switch (choice) {
+    case 1: cout &lt;&lt; &quot;开始游戏&quot;; break;
+    case 2: cout &lt;&lt; &quot;设置&quot;; break;
+    default: cout &lt;&lt; &quot;无效选项&quot;;
+}</pre></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入成绩，输出 A/B/C/D 等级</li><li>再输入出勤天数，只有"及格且出勤 ≥ 16"才输出"评优"</li><li>把条件顺序故意写乱，观察等级错在哪</li></ul><div class="box"><span class="lb">提示</span>两个条件同时满足用 &&。先写对等级判断，再往里加出勤条件。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>else if 从上往下，命中即停</li><li>&& 并且，|| 或者，! 取反</li><li>switch 按值分流，记得 break</li></ul><div class="box"><span class="lb">下节预告</span>第 6 周《for 循环》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第12周 · 数组应用：最值与排序 · 初一C++</title>
+<title>第12周 · 字符与 ASCII · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,26 +45,23 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>数组应用：<br>最值与排序</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 12 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>下标从 0 开始</li><li>i < n 遍历数组</li><li>越界是隐蔽 bug</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>会用打擂台求最值</li><li>理解冒泡排序</li><li>会在数组里查找</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>求最大值：打擂台</h2><ul class="points"><li>先假设第一个是擂主，后面的逐个挑战</li><li>挑战成功就换人坐擂</li></ul><pre>int mx = a[0];
-for (int i = 1; i &lt; n; i++) {
-    if (a[i] &gt; mx) mx = a[i];
-}</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>查找：逐个比对</h2><ul class="points"><li>从头到尾比一遍，找到就记下位置</li><li>没找到也要输出"不存在"——这也是结果</li><li>找到后可以 break 提前结束</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>冒泡排序：大的往后沉</h2><ul class="points"><li>相邻两个比一比，顺序不对就交换</li><li>每一轮下来，最大的"冒"到末尾</li><li>重复 n-1 轮，全部有序</li></ul><pre>for (int i = 0; i &lt; n - 1; i++) {
-    for (int j = 0; j &lt; n - 1 - i; j++) {
-        if (a[j] &lt; a[j+1]) {   // &lt; 降序
-            int t = a[j];
-            a[j] = a[j+1];
-            a[j+1] = t;
-        }
-    }
-}</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>交换要借临时变量</h2><ul class="points"><li>直接 a[j] = a[j+1] 会把原值冲掉</li><li>先把 a[j] 存进 t，再互换，像两个杯子倒水要第三个杯子</li></ul></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入 10 个成绩，从高到低排序输出</li><li>指出第一名和最后一名</li><li>在排序前先输出一遍，对比排序后</li></ul><div class="box"><span class="lb">提示</span>从高到低（降序）就让前面的"小"往后换：比较条件写 a[j] < a[j+1]。排序后 a[0] 是第一名。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡 = 相邻比较、交换</li><li>交换必须借临时变量</li></ul><div class="box"><span class="lb">下节预告</span>第 13 周《函数：把代码打包复用》</div></section>
+<section class="slide cover"><div class="rule"></div><h1>字符与 ASCII</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 12 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡排序：相邻比较、交换</li><li>交换必须借临时变量</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>认识 char 类型</li><li>理解 ASCII 码</li><li>会做字符运算与判断</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>字符用单引号</h2><ul class="points"><li><code>char c = 'A';</code> 一个 char 只存<b>一个</b>字符</li><li>单引号是字符，双引号是整段文字</li><li><code>'A'</code> 和 <code>"A"</code> 类型不同，别混用</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>字符其实是整数</h2><ul class="points"><li>内存里每个字符都对应一个 <b>ASCII 码</b></li><li><code>'A'</code> 是 65，<code>'B'</code> 是 66……依次加 1</li><li><code>'a'</code> 是 97，<code>'0'</code> 是 48</li><li>所以字符也能参与加减和比较</li></ul><pre>char c = 'A';
+cout &lt;&lt; c;       // A
+cout &lt;&lt; (int)c;  // 65</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>大小写相差 32</h2><ul class="points"><li>小写字母比对应的大写字母大 32</li><li><code>'a' - 'A'</code> 等于 32</li><li>小写转大写：<code>c = c - 32;</code></li><li>大写转小写：<code>c = c + 32;</code></li></ul><pre>char c = 'd';
+c = c - 32;   // 'D'
+cout &lt;&lt; c;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>字符运算：'A' + 1 是 'B'</h2><ul class="points"><li>字符加一个整数，得到后面第几个字符</li><li>例：<code>'A' + 2</code> 就是 <code>'C'</code></li><li>加减后记得存回 char 变量再输出</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>读入与输出字符</h2><ul class="points"><li><code>cin &gt;&gt; c</code> 读一个字符（会跳过空格和换行）</li><li><code>cout &lt;&lt; c</code> 原样输出</li><li>要读整行、含空格，需要用别的办法，本课先不涉及</li></ul><pre>char c;
+cin &gt;&gt; c;
+cout &lt;&lt; c;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>判断字符类型</h2><ul class="points"><li>大写字母：<code>c &gt;= 'A' &amp;&amp; c &lt;= 'Z'</code></li><li>小写字母：<code>c &gt;= 'a' &amp;&amp; c &lt;= 'z'</code></li><li>数字字符：<code>c &gt;= '0' &amp;&amp; c &lt;= '9'</code></li><li>比较的就是 ASCII 码大小</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入一个小写字母，输出它的大写</li><li>输入一个字符，判断是大写、小写、数字还是其他</li><li>输入一个字母，输出它的 ASCII 码</li></ul><div class="box"><span class="lb">提示</span>小写转大写用 <code>c - 32</code>；判断类型用 &amp;&amp; 组合两个边界。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>char 存单个字符，用单引号</li><li>字符本质是 ASCII 整数</li><li>大小写差 32，字符能比较</li></ul><div class="box"><span class="lb">下节预告</span>第 13 周《函数基础》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

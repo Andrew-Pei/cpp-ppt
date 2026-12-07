@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第15周 · 自选项目与复习 · 初一C++</title>
+<title>第15周 · 枚举与综合 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,15 +45,27 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>自选项目与复习</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 15 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>项目流程四步</li><li>随机数：srand + rand</li><li>循环分支函数都学完了</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>独立完成一个小作品</li><li>用上循环、分支、函数三件套</li><li>体验完整开发流程</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>选题清单（任选其一）</h2><ul class="points"><li>计算器：四则运算 + 取余</li><li>成绩管理：录入 / 平均分 / 最高分 / 排序</li><li>石头剪刀布：人机对战</li><li>抽奖器：名单随机点名</li><li>口算出题器：自动出题、判对错、算得分</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>硬性要求</h2><ul class="points"><li>必须用上：<b>循环、分支、自定义函数</b></li><li>至少 30 行代码</li><li>能完整运行、不崩溃、不死循环</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>开发流程四步</h2><ul class="points"><li><b>设计</b>：先在纸上想好输入输出和界面</li><li><b>编码</b>：一小段一小段写，写完就测</li><li><b>调试</b>：看报错行号，加 cout 查中间变量</li><li><b>准备</b>：想好展示时讲哪一段最得意的代码</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>求助规则</h2><ul class="points"><li>先自己试 3 种办法 → 再问同座 → 最后举手找老师</li><li>描述问题要具体："我想做…，结果是…，报错是…"</li></ul></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>完成自选项目的核心功能</li><li>核心跑通后，再加扩展功能</li><li>准备明天 2 分钟展示</li></ul><div class="box"><span class="lb">提示</span>别贪大：先把最小可玩版本跑通，再逐个加功能。死循环了记得 Ctrl+C。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>选题从清单来，要求三件套</li><li>小步开发，写完就测</li><li>明天每人 2 分钟展示</li></ul><div class="box"><span class="lb">下节预告</span>第 16 周《期末展示与考核》</div></section>
+<section class="slide cover"><div class="rule"></div><h1>枚举与综合</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 15 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>递归 = 函数调用自己</li><li>必须有递归出口</li><li>阶乘：<code>n! = n × (n-1)!</code></li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>掌握枚举法</li><li>用枚举解决经典问题</li><li>把本学期知识综合起来用</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>枚举：全都试一遍</h2><ul class="points"><li>答案不知道是几？把范围内每个可能都拿去检验</li><li>计算机不怕重复，怕的是漏——枚举最不容易漏</li><li>枚举 + if 筛选，是最稳妥的解题套路</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>枚举四步</h2><ul class="points"><li><b>定范围</b>：可能的值从几到几</li><li><b>逐个试</b>：用 for 循环遍历每个可能</li><li><b>筛条件</b>：用 if 判断哪个符合要求</li><li><b>输出</b>：符合的就输出</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>例一：鸡兔同笼</h2><ul class="points"><li>已知总头数 tou、总脚数 jiao，求鸡和兔各几只</li><li>枚举鸡的只数，兔子 = 总头数 − 鸡</li><li>检验：鸡脚 + 兔脚 是否等于总脚数</li></ul><pre>for (int ji = 0; ji &lt;= tou; ji++) {
+    int tu = tou - ji;
+    if (ji * 2 + tu * 4 == jiao) {
+        cout &lt;&lt; ji &lt;&lt; " " &lt;&lt; tu;
+    }
+}</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>例二：水仙花数</h2><ul class="points"><li>三位数，各位数字的立方和等于它本身，如 153</li><li>枚举 100~999，用 <code>/</code> 和 <code>%</code> 拆出百、十、个位</li></ul><pre>for (int n = 100; n &lt;= 999; n++) {
+    int a = n / 100;
+    int b = n / 10 % 10;
+    int c = n % 10;
+    if (a*a*a + b*b*b + c*c*c == n)
+        cout &lt;&lt; n &lt;&lt; " ";
+}</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>综合项目（选做）</h2><ul class="points"><li>从下面的题目里选一个，做成完整小程序</li><li>计算器 / 成绩管理 / 石头剪刀布 / 口算出题器</li><li>硬性要求：用上<b>循环、分支、自定义函数</b></li><li>至少 30 行，能运行、不崩溃、不死循环</li></ul><div class="box"><span class="lb">提示</span>先做最小可玩版本，跑通后再逐个加功能。写完就测，别一口气写完再运行。</div></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入总头数和总脚数，输出鸡和兔的只数</li><li>输出 100~999 中所有水仙花数</li><li>选做：完成一个小综合项目</li></ul><div class="box"><span class="lb">提示</span>鸡兔同笼先想清楚枚举谁；水仙花数先拆位再判断，注意 <code>a*a*a</code> 不要写成 <code>a^3</code>。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>枚举 = 把所有可能都试一遍</li><li>定范围 → 逐个试 → if 筛选</li><li>拆数字靠 / 和 %</li></ul><div class="box"><span class="lb">下节预告</span>第 16 周《期末测评》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

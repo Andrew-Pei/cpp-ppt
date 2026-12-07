@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第3周 · 输入与输出 · 初一C++</title>
+<title>第3周 · 运算符与表达式 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,22 +45,15 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>输入与输出</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 3 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>变量是四种类型的盒子</li><li>= 把右边装进左边</li><li>命名要见名知意</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>熟练使用 cout 输出</li><li>会用 cin 读取输入</li><li>做出第一个"会对话"的程序</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>cout：程序向屏幕说话</h2><ul class="points"><li><code>&lt;&lt;</code> 像链条，可以一直接下去</li><li>文字加双引号，数字直接写</li></ul><pre>cout &lt;&lt; &quot;我今年&quot;;
-cout &lt;&lt; 13 &lt;&lt; &quot;岁&quot; &lt;&lt; endl;</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>cin：程序听用户讲话</h2><ul class="points"><li>程序会<b>停下来等你输入</b>，按回车继续</li><li>注意方向：输出是 &lt;&lt;，输入是 &gt;&gt;</li><li>cin 会自动把输入存进变量</li></ul><pre>int age;
-cin &gt;&gt; age;</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>endl 与换行</h2><ul class="points"><li><code>endl</code> = 结束这一行，换到下一行</li></ul><pre>cout &lt;&lt; &quot;第一行&quot; &lt;&lt; endl;
-cout &lt;&lt; &quot;第二行&quot;;</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>完整例子：自我介绍生成器</h2><ul class="points"><li>cin 一次也能读多个数据，用空格隔开输入</li></ul><pre>string name;
-int age;
-cin &gt;&gt; name &gt;&gt; age;
-cout &lt;&lt; &quot;我叫&quot; &lt;&lt; name
-     &lt;&lt; &quot;，今年&quot; &lt;&lt; age &lt;&lt; &quot;岁&quot;;</pre></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>做"自我介绍生成器"：输入姓名、年龄、爱好</li><li>程序输出完整的一段自我介绍</li><li>试试不输入直接回车，观察程序的反应</li></ul><div class="box"><span class="lb">提示</span>cin >> 可以连着写多个变量；别忘了先定义变量再使用。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>cout << 输出，cin >> 输入</li><li>两个符号方向相反</li><li>有了输入，程序才"活"了</li></ul><div class="box"><span class="lb">下节预告</span>第 4 周《运算符与表达式》</div></section>
+<section class="slide cover"><div class="rule"></div><h1>运算符与表达式</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 3 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>cout << 输出、cin >> 输入</li><li>endl 换行</li><li>变量要先声明再使用</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>掌握 5 个算术运算符</li><li>避开 / 和 % 的两个坑</li><li>会写比较表达式</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>五个算术运算符</h2><ul class="points"><li><code>+ - * / %</code></li><li>乘法必须写 <code>*</code>，除法必须写 <code>/</code>，没有 × ÷</li><li><code>%</code> 是取余数：<code>7 % 3</code> 得 <code>1</code></li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>整数除法的坑</h2><ul class="points"><li><code>7 / 2</code> 结果是 <code>3</code>，不是 3.5！</li><li>两个整数相除，小数部分<b>直接丢掉</b>（不是四舍五入）</li><li>想要小数，把其中一个写成小数：<code>7.0 / 2</code></li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>取余 % 的妙用</h2><ul class="points"><li><code>17 % 10</code> 得 7 —— 拿到个位数字</li><li><code>n % 2</code> 得 0 是偶数，得 1 是奇数</li><li>秒换分秒、拆数字，都靠它</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>比较运算符</h2><ul class="points"><li><code>&gt; &lt; &gt;= &lt;= == !=</code></li><li>比较的结果只有两种：<b>真（true）/ 假（false）</b></li><li><code>==</code> 才是"相等"，一个 <code>=</code> 是赋值，下周就靠它做判断</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入总秒数，换算输出"X 分 Y 秒"</li><li>判断这个秒数是偶数还是奇数</li><li>试试输入 65、3600，验证对不对</li></ul><div class="box"><span class="lb">提示</span>分 = 总秒 / 60，秒 = 总秒 % 60。int 相除丢小数在这里正好是我们想要的行为。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>% 取余，/ 整数相除丢小数</li><li>比较结果只有真和假</li><li>== 是判断，= 是赋值</li></ul><div class="box"><span class="lb">下节预告</span>第 4 周《分支结构 if》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

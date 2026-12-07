@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第7周 · 分支综合与阶段小结 · 初一C++</title>
+<title>第7周 · while 循环 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,28 +45,27 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>分支综合与阶段小结</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 7 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>else if 命中即停</li><li>&& 并且、|| 或者</li><li>switch 记得 break</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>会用嵌套 if</li><li>拿下两个经典问题</li><li>学会自己找 bug</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>嵌套 if：条件里还有条件</h2><ul class="points"><li><b>缩进对齐</b>，大括号一一配对</li><li>先读清"谁属于谁"再动手改</li></ul><pre>if (score &gt;= 60) {
-    if (score &gt;= 90) {
-        cout &lt;&lt; &quot;优秀&quot;;
-    } else {
-        cout &lt;&lt; &quot;及格&quot;;
-    }
-} else {
-    cout &lt;&lt; &quot;不及格&quot;;
+<section class="slide cover"><div class="rule"></div><h1>while 循环：<br>条件不满足就继续</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 7 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>for 三要素：起点、条件、更新</li><li>累加器 sum = sum + i</li><li>拿不准就输出中间值</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>掌握 while 和 do-while</li><li>学会预防死循环</li><li>知道 for 和 while 怎么选</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>while：先判断，再干活</h2><ul class="points"><li>条件为真就一直做，为假就停</li><li>循环体里必须有让条件变化的语句（这里的 n++）</li></ul><pre>int n = 1;
+while (n &lt;= 5) {
+    cout &lt;&lt; n &lt;&lt; &quot; &quot;;
+    n++;
 }</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>经典问题一：判断闰年</h2><ul class="points"><li>规则：能被 4 整除但不能被 100 整除，或能被 400 整除</li><li>整除判断用 <code>year % 4 == 0</code></li><li>一大串条件，靠 &amp;&amp; 和 || 组合</li></ul><pre>if (year % 4 == 0 &amp;&amp; year % 100 != 0
-     || year % 400 == 0) {
-    cout &lt;&lt; &quot;闰年&quot;;
+<section class="slide"><div class="kicker">知识讲解</div><h2>do-while：先干一次再说</h2><ul class="points"><li>先执行一轮，再判断条件，<b>至少跑一次</b></li><li>适合"必须先问一次"的场景，比如输密码</li></ul><pre>int pw;
+do {
+    cout &lt;&lt; &quot;请输入密码:&quot;;
+    cin &gt;&gt; pw;
+} while (pw != 1234);</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>死循环：程序停不下来</h2><ul class="points"><li>条件永远为真 → 循环永远不结束</li><li>对策：循环体内<b>必须有让条件变化的语句</b></li><li>不小心死循环了：Ctrl + C 强制停止</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>数位分离：一位一位处理</h2><ul class="points"><li><code>n % 10</code> 取出个位，<code>n / 10</code> 去掉个位</li><li>配合 while 反复做，就能从低位到高位逐位处理</li><li>例：<code>n = 1234</code>，依次取出 4、3、2、1</li></ul><pre>while (n &gt; 0) {
+    cout &lt;&lt; n % 10 &lt;&lt; &quot; &quot;;
+    n = n / 10;
 }</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>经典问题二：三个数找最大</h2><ul class="points"><li>打擂台思想：先假设第一个是最大，再逐个挑战它</li><li>和变量赋值、if 比较全用上了</li></ul><pre>int mx = a;
-if (b &gt; mx) mx = b;
-if (c &gt; mx) mx = c;</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>调试入门：自己找 bug</h2><ul class="points"><li>看报错的<b>第一行</b>，常常直接指出行号</li><li>加 cout 输出中间变量的值，看它到底等于几</li><li>三大检查：分号、引号、大括号是否配对</li></ul></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>BMI 健康计算器：输入身高（米）、体重（千克）</li><li>bmi = 体重 ÷ 身高 ÷ 身高</li><li>≥28 输出偏胖，18.5~28 正常，否则偏瘦</li></ul><div class="box"><span class="lb">提示</span>身高必须用 double 接收；bmi 是小数，比较用 >= 和 && 组合范围。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>嵌套 if 注意缩进配对</li><li>闰年 = 条件组合的练兵场</li><li>调试从看报错第一行开始</li></ul><div class="box"><span class="lb">下节预告</span>第 8 周《for 循环：让机器做重复的事》</div></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>for 还是 while？</h2><ul class="points"><li>知道要做几次 → for</li><li>不知道几次、"做到满足为止" → while</li><li>两者能互换，选顺手的</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>存钱问题：年初存 1000 元，年利率 3%</li><li>每年年底本息 × 1.03，不再追加存款</li><li>输出多少年后本息翻倍（超过 2000 元）</li></ul><div class="box"><span class="lb">提示</span>用 while，条件是钱 < 2000；循环体里 money *= 1.03，年份计数器 +1。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>while 先判断，do-while 先做一次</li><li>循环体必须能改变条件</li><li>次数未知，选 while</li></ul><div class="box"><span class="lb">下节预告</span>第 8 周《期中测评》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

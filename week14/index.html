@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第14周 · 综合项目：猜数字游戏 · 初一C++</title>
+<title>第14周 · 递归初步 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,25 +45,28 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>综合项目：<br>猜数字游戏</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 14 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>函数三步：输入、处理、返回</li><li>bool 类型返回真 / 假</li><li>主程序调用函数</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>完整走一遍项目开发流程</li><li>综合运用循环、分支、函数</li><li>做出第一个能玩的游戏</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>需求分析：游戏怎么玩</h2><ul class="points"><li>电脑随机出一个 1~100 的整数</li><li>玩家反复猜，程序提示"大了 / 小了"</li><li>猜中后显示一共用了几次</li><li>核心结构 = 循环 + 分支，全是学过的</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>随机数怎么来</h2><ul class="points"><li><code>srand(time(0))</code> 播种，整个程序只写一次</li><li><code>rand() % 100 + 1</code> 得到 1~100 的随机数</li><li>不播种的话，每次运行的"随机数"都一样</li></ul><pre>#include &lt;cstdlib&gt;
-#include &lt;ctime&gt;
-
-srand(time(0));
-int answer = rand() % 100 + 1;  // 1~100</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>先写框架（伪代码）</h2><ul class="points"><li>动手前先用中文把步骤写下来</li><li>翻译成代码就是"填空"</li></ul><pre>播种随机数，生成 answer
-循环 {
-    读入 guess
-    guess &gt; answer → 输出&quot;大了&quot;
-    guess &lt; answer → 输出&quot;小了&quot;
-    guess == answer → 跳出循环，报次数
+<section class="slide cover"><div class="rule"></div><h1>递归初步</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 14 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>函数三步：输入、处理、返回</li><li><code>return</code> 把结果交回去</li><li>主程序变短，逻辑更清</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解什么是递归</li><li>掌握递归出口</li><li>会写阶乘与累加</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>递归：函数调用自己</h2><ul class="points"><li>普通的函数调用别的函数，递归是<b>函数调用自己</b></li><li>像俄罗斯套娃：打开一个，里面还是同样的娃娃</li><li>每一层的问题都比上一层<b>更小一点</b></li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>必须有出口</h2><ul class="points"><li>递归出口 = 不再继续调用自己的那个条件</li><li>没有出口，函数会一层层调下去，直到<b>程序崩溃</b></li><li>写递归先写出口，再写"怎么变小"</li></ul><pre>int f(int n) {
+    if (n == 1) return 1;   // 出口
+    return n * f(n - 1);    // 调用自己，规模变小
 }</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>扩展挑战</h2><ul class="points"><li>限制最多 7 次机会（2 的 7 次方 = 128 &gt; 100，保证能猜到）</li><li>结束后按次数给评语：≤5 次"猜数大神"</li><li>问一句"再来一局？"，答 y 就重开</li></ul></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>完成完整可玩的猜数字游戏</li><li>同座互相试玩，找出对方程序的毛病</li><li>挑战扩展功能：限次数、评语、再来一局</li></ul><div class="box"><span class="lb">提示</span>计数器 cnt++ 放在循环体里；用 do-while 或 while(true) + break 都可以。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>项目 = 需求 → 框架 → 编码 → 调试</li><li>srand 播种 + rand() % n + 1</li><li>学过的知识拼起来就是完整游戏</li></ul><div class="box"><span class="lb">下节预告</span>第 15 周《自选项目与复习》</div></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>例一：阶乘</h2><ul class="points"><li><code>n! = n × (n-1)!</code>，并且 <code>1! = 1</code></li><li>把大问题变成规模小 1 的同类问题</li></ul><pre>int fact(int n) {
+    if (n &lt;= 1) return 1;
+    return n * fact(n - 1);
+}
+// fact(5) = 120</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>递归怎么执行</h2><ul class="points"><li>进去：fact(5) → fact(4) → … → fact(1)</li><li>碰到底：fact(1) 返回 1</li><li>回来：2 × 1、3 × 2、4 × 6、5 × 24，最后得 120</li><li>先一路"下楼"，再一路"上楼"</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>例二：递归求和</h2><ul class="points"><li><code>sum(n) = n + sum(n-1)</code>，并且 <code>sum(1) = 1</code></li><li>和阶乘同一个套路，只把乘号换成加号</li></ul><pre>int sum(int n) {
+    if (n == 1) return 1;
+    return n + sum(n - 1);
+}
+// sum(100) = 5050</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>递归和循环，选哪个</h2><ul class="points"><li>能用循环轻松解决的，优先用循环</li><li>问题本身"由同类小问题组成"时，递归写起来更自然</li><li>不管哪种，都要有结束条件</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>写递归函数求 n 的阶乘，输入 5 输出 120</li><li>写递归函数求 1+2+…+n</li><li>故意删掉出口，看看程序会怎样</li></ul><div class="box"><span class="lb">提示</span>先写出口 <code>if (n &lt;= 1) return 1;</code>，再写递推式。删出口的版本别保存，直接观察现象。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>递归 = 函数调用自己</li><li>没有出口会无限递归</li><li>大问题变小问题，n! = n × (n-1)!</li></ul><div class="box"><span class="lb">下节预告</span>第 15 周《枚举与综合》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第11周 · 数组：一排整齐的盒子 · 初一C++</title>
+<title>第11周 · 数组应用：最值与排序 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,20 +45,26 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>数组：<br>一排整齐的盒子</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 11 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>嵌套循环外行内列</li><li>break 跳出、continue 跳过</li><li>穷举思想很实用</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解数组解决什么问题</li><li>会定义、会访问数组</li><li>会用循环遍历数组</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>50 个成绩怎么办？</h2><ul class="points"><li>定义 50 个变量？s1、s2……s50，荒唐</li><li>数组：一排<b>编了号</b>的盒子，一个名字全搞定</li><li>编号叫"下标"</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>定义与下标：从 0 开始！</h2><ul class="points"><li>第一个是 a[0]，<b>最后一个</b>是 a[4]，不是 a[5]</li><li>长度 5 的数组，下标只能是 0~4</li></ul><pre>int a[5] = {90, 85, 77, 60, 100};
-cout &lt;&lt; a[0];   // 90 —— 第一个！
-cout &lt;&lt; a[4];   // 100 —— 最后一个</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>数组 + 循环 = 黄金搭档</h2><ul class="points"><li>输入、输出、求和，一遍循环全搞定</li><li><code>i &lt; n</code> 是最常用的遍历条件</li></ul><pre>int a[10];
-for (int i = 0; i &lt; 10; i++) {
-    cin &gt;&gt; a[i];
+<section class="slide cover"><div class="rule"></div><h1>数组应用：<br>最值与排序</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 11 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>下标从 0 开始</li><li>i < n 遍历数组</li><li>越界是隐蔽 bug</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>会用打擂台求最值</li><li>理解冒泡排序</li><li>会在数组里查找</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>求最大值：打擂台</h2><ul class="points"><li>先假设第一个是擂主，后面的逐个挑战</li><li>挑战成功就换人坐擂</li></ul><pre>int mx = a[0];
+for (int i = 1; i &lt; n; i++) {
+    if (a[i] &gt; mx) mx = a[i];
 }</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>越界警告</h2><ul class="points"><li><code>a[5]</code> 不存在！越界后程序可能乱套甚至崩溃</li><li>循环条件写 <code>i &lt; n</code>，别顺手写成 <code>&lt;=</code></li><li>越界不报错，是隐蔽 bug 的大户</li></ul></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入 10 个成绩存进数组</li><li>输出平均分</li><li>统计高于平均分的人数</li></ul><div class="box"><span class="lb">提示</span>需要两遍遍历：第一遍求和算平均，第二遍逐个比较统计。平均分用 double 存。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>数组 = 编号的盒子排</li><li>下标 0 ~ n-1</li><li>数组配循环，一遍全遍历</li></ul><div class="box"><span class="lb">下节预告</span>第 12 周《数组应用：最值与排序》</div></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>查找：逐个比对</h2><ul class="points"><li>从头到尾比一遍，找到就记下位置</li><li>没找到也要输出"不存在"——这也是结果</li><li>找到后可以 break 提前结束</li><li>倒序遍历：<code>for (int i = n-1; i &gt;= 0; i--)</code></li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>冒泡排序：大的往后沉</h2><ul class="points"><li>相邻两个比一比，顺序不对就交换</li><li>每一轮下来，最大的"冒"到末尾</li><li>重复 n-1 轮，全部有序</li></ul><pre>for (int i = 0; i &lt; n - 1; i++) {
+    for (int j = 0; j &lt; n - 1 - i; j++) {
+        if (a[j] &lt; a[j+1]) {   // &lt; 降序
+            int t = a[j];
+            a[j] = a[j+1];
+            a[j+1] = t;
+        }
+    }
+}</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>交换要借临时变量</h2><ul class="points"><li>直接 a[j] = a[j+1] 会把原值冲掉</li><li>先把 a[j] 存进 t，再互换，像两个杯子倒水要第三个杯子</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入 10 个成绩，从高到低排序输出</li><li>指出第一名和最后一名</li><li>在排序前先输出一遍，对比排序后</li></ul><div class="box"><span class="lb">提示</span>从高到低（降序）就让前面的"小"往后换：比较条件写 a[j] < a[j+1]。排序后 a[0] 是第一名。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡 = 相邻比较、交换</li><li>交换必须借临时变量</li></ul><div class="box"><span class="lb">下节预告</span>第 12 周《字符与 ASCII》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

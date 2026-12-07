@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第10周 · 循环进阶：嵌套与 break / continue · 初一C++</title>
+<title>第10周 · 数组基础 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,25 +45,20 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>循环进阶：<br>嵌套与 break / continue</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 10 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>while 先判断再执行</li><li>死循环的对策</li><li>次数未知选 while</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>会用嵌套循环打印图形</li><li>会用 break 和 continue</li><li>了解穷举思想</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>嵌套循环：外层管行，内层管列</h2><ul class="points"><li>外层转一圈 = 打印一行</li><li>内层负责这一行里打印几个字符</li></ul><pre>for (int i = 1; i &lt;= 3; i++) {
-    for (int j = 1; j &lt;= 5; j++) {
-        cout &lt;&lt; &quot;*&quot;;
-    }
-    cout &lt;&lt; endl;
-}
-// 输出 3 行 5 列的星号矩形</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>改一改，三角形出来了</h2><ul class="points"><li>每行星号个数 = 行号</li><li>只改内层的条件：<code>j &lt;= i</code></li><li>第 1 行 1 个星，第 2 行 2 个……</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>break 与 continue</h2><ul class="points"><li><code>break</code>：立刻跳出<b>整个</b>循环</li><li><code>continue</code>：跳过本轮，直接进入下一轮</li><li>看输出验证区别</li></ul><pre>for (int i = 1; i &lt;= 10; i++) {
-    if (i == 5) break;        // 到 5 直接停
-    if (i % 2 == 0) continue; // 偶数跳过
-    cout &lt;&lt; i &lt;&lt; &quot; &quot;;         // 输出 1 3
+<section class="slide cover"><div class="rule"></div><h1>数组基础：<br>一排整齐的盒子</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 10 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>嵌套循环外行内列</li><li>break 跳出、continue 跳过</li><li>穷举思想很实用</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解数组解决什么问题</li><li>会定义、会访问数组</li><li>会用循环遍历数组</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>50 个成绩怎么办？</h2><ul class="points"><li>定义 50 个变量？s1、s2……s50，荒唐</li><li>数组：一排<b>编了号</b>的盒子，一个名字全搞定</li><li>编号叫"下标"</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>定义与下标：从 0 开始！</h2><ul class="points"><li>第一个是 a[0]，<b>最后一个</b>是 a[4]，不是 a[5]</li><li>长度 5 的数组，下标只能是 0~4</li></ul><pre>int a[5] = {90, 85, 77, 60, 100};
+cout &lt;&lt; a[0];   // 90 —— 第一个！
+cout &lt;&lt; a[4];   // 100 —— 最后一个</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>数组 + 循环 = 黄金搭档</h2><ul class="points"><li>输入、输出、求和，一遍循环全搞定</li><li><code>i &lt; n</code> 是最常用的遍历条件</li></ul><pre>int a[10];
+for (int i = 0; i &lt; 10; i++) {
+    cin &gt;&gt; a[i];
 }</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>穷举：全都试一遍</h2><ul class="points"><li>答案不知道范围？把范围内每个都拿去检验</li><li>计算机不怕重复，怕的是漏——穷举最保险</li><li>水仙花数：三位数，各位数字立方和等于自身，如 153 = 1³+5³+3³</li></ul></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>打印九九乘法表（三角形排列）</li><li>穷举 100~999，找出所有水仙花数</li><li>把乘法表的 i、j 顺序对调，看变化</li></ul><div class="box"><span class="lb">提示</span>乘法表：外层 i 1~9，内层 j 1~i，输出 i*&#39;j=…。水仙花数先拆出百、十、个位，用 / 和 %。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>外层行，内层列</li><li>break 跳出，continue 跳过本轮</li><li>穷举 = 把每个可能都试一遍</li></ul><div class="box"><span class="lb">下节预告</span>第 11 周《数组：一排整齐的盒子》</div></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>越界警告</h2><ul class="points"><li><code>a[5]</code> 不存在！越界后程序可能乱套甚至崩溃</li><li>循环条件写 <code>i &lt; n</code>，别顺手写成 <code>&lt;=</code></li><li>越界不报错，是隐蔽 bug 的大户</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入 10 个成绩存进数组</li><li>输出平均分</li><li>统计高于平均分的人数</li></ul><div class="box"><span class="lb">提示</span>需要两遍遍历：第一遍求和算平均，第二遍逐个比较统计。平均分用 double 存。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>数组 = 编号的盒子排</li><li>下标 0 ~ n-1</li><li>数组配循环，一遍全遍历</li></ul><div class="box"><span class="lb">下节预告</span>第 11 周《数组应用》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');

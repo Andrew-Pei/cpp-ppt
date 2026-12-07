@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第1周 · 初识编程与 C++ · 初一C++</title>
+<title>第1周 · 走进 C++：第一个程序 · 初一C++</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,22 +45,22 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>初识编程与 C++</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 1 周 / 16 周</div></section>
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>手机游戏、扫码点餐、无人机飞行的背后都是代码</li><li>学编程，就是学会指挥计算机做事</li><li>这学期，我们要亲手写出自己的程序</li></ul></section>
+<section class="slide cover"><div class="rule"></div><h1>走进 C++：<br>第一个程序</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 1 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">开场</div><h2>这门课学什么</h2><ul class="points"><li>手机游戏、扫码点餐、无人机飞行的背后都是代码</li><li>学编程，就是学会指挥计算机做事</li><li>这学期，我们要亲手写出自己的程序</li></ul></section>
 <section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>明白什么是程序</li><li>认识 C++ 这门语言</li><li>亲手运行第一个程序</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>什么是程序</h2><ul class="points"><li>程序 = 给计算机的<b>一步步指令</b></li><li>就像泡茶的步骤：烧水 → 放茶叶 → 倒水 → 等三分钟</li><li>用编程语言把指令写下来，就是写程序</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>编程能做什么</h2><ul class="points"><li>游戏、App、网站、机器人、无人机、AI……</li><li>我们社团的无人机编程挑战赛，飞行动作全靠代码</li><li>程序是唯一能把你想法<b>精确变成现实</b>的工具</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>认识 C++</h2><ul class="points"><li>诞生于 1979 年，运行速度极快</li><li>信息学奥赛（CSP）的官方语言</li><li>学会 C++，以后学 Python、Java 都会更快</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>第一个程序</h2><ul class="points"><li>先把代码照抄进 Dev-C++，下周再逐行解释</li><li><code>#include</code> 是引入"工具箱"</li><li><code>main</code> 是程序的大门，从这里开始执行</li><li>别忘了结尾的分号 <code>;</code></li></ul><pre>#include &lt;iostream&gt;
+<section class="slide"><div class="kicker">知识讲解</div><h2>第一个程序</h2><ul class="points"><li>先照抄进 Dev-C++，再逐行看这四行在做什么</li><li><code>#include</code> 是引入"工具箱"</li><li><code>main</code> 是程序的大门，从这里开始执行</li><li><code>cout &lt;&lt; ... &lt;&lt; endl;</code> 输出内容并换行</li><li>别忘了结尾的分号 <code>;</code></li></ul><pre>#include &lt;iostream&gt;
 using namespace std;
 
 int main() {
-    cout &lt;&lt; &quot;你好，世界！&quot;;
+    cout &lt;&lt; &quot;你好，世界！&quot; &lt;&lt; endl;
     return 0;
 }</pre></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>编译与运行</h2><ul class="points"><li>计算机只懂机器语言，所以要<b>翻译</b>：编译</li><li>流程：写代码 → 编译 → 运行</li><li>Dev-C++ 按 F11 一键"编译+运行"</li></ul></section>
 <section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>让屏幕说出你的名字</li><li>再输出一句自我介绍，比如"我爱打篮球"</li><li>运行成功后和同桌互相看看</li></ul><div class="box"><span class="lb">提示</span>把"你好，世界"换成自己的内容；引号必须用英文双引号，中文引号会报错。</div></section>
-<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>程序 = 一条条指令</li><li>C++ 写完要编译才能运行</li><li>第一个程序已经跑通了</li></ul><div class="box"><span class="lb">下节预告</span>第 2 周《变量：给数据安个家》</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>程序 = 一条条指令</li><li>C++ 写完要编译才能运行</li><li>第一个程序已经跑通了</li></ul><div class="box"><span class="lb">下节预告</span>第 2 周《变量与输入输出》</div></section>
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');
