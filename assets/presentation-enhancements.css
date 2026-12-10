@@ -15,11 +15,23 @@
   animation: none;
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity .32s ease, transform .32s ease;
+  transition: opacity .32s ease, transform .32s ease, color .25s ease, box-shadow .25s ease;
 }
 .slide .frag.is-in {
   opacity: 1;
   transform: none;
+}
+
+/* 当前条高亮：只改颜色和描边，不改变字重与尺寸，避免文字重新折行。 */
+.slide .frag.is-latest {
+  color: var(--accent);
+}
+.slide .frag.is-latest.codebox,
+.slide .frag.is-latest.box,
+.slide .frag.is-latest pre {
+  color: inherit;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, .38);
+  border-radius: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {

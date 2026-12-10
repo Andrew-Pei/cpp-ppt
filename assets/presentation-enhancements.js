@@ -68,10 +68,14 @@
     if (!items) return;
     const total = items.length;
     const shown = Math.max(0, Math.min(total, count));
+    const previous = revealed.get(slide) ?? 0;
+    // 只有「新揭示一条」时才点亮当前条；整页呈现或收回时不点亮。
+    const newest = shown === previous + 1 ? shown - 1 : -1;
     revealed.set(slide, shown);
     items.forEach((item, i) => {
       const on = i < shown;
       item.classList.toggle('is-in', on);
+      item.classList.toggle('is-latest', i === newest);
       item.setAttribute('aria-hidden', String(!on));
     });
     slide.dataset.step = `${shown}/${total}`;
