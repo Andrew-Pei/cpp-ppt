@@ -49,15 +49,15 @@
 <section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>else if 从上往下，命中即停</li><li>&amp;&amp; 并且，|| 或者</li><li>switch 按值分流，记得 break</li></ul></section>
 <section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解为什么需要循环</li><li>掌握 for 三要素</li><li>会用累加器求和</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>打印 1 到 100，怎么办？</h2><ul class="points"><li>一行一行写 cout？要写 100 行，写到崩溃</li><li>循环：让计算机自己重复，<b>人只写一遍</b></li><li>这就是程序最强的能力：不怕重复</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>for 三要素</h2><ul class="points"><li><code>i = 1</code> 从几开始；<code>i &lt;= 100</code> 什么情况下继续；<code>i++</code> 每轮怎么变</li><li>i++ 就是 i = i + 1，加一</li></ul><pre>for (int i = 1; i &lt;= 100; i++) {
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>for 三要素</h2><ul class="points"><li><code>i = 1</code> 从几开始；<code>i &lt;= 100</code> 什么情况下继续；<code>i++</code> 每轮怎么变</li><li>i++ 就是 i = i + 1，加一</li></ul><pre>for (int i = 1; i &lt;= 100; i++) {
     cout &lt;&lt; i &lt;&lt; &quot; &quot;;
-}</pre></section>
+}</pre><figure class="figure"><img src="../assets/img/w06-for.png" alt="起点、终点、每次走多远" width="1100" loading="lazy"><figcaption>起点、终点、每次走多远</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>跟踪 i 的变化</h2><ul class="points"><li>第 1 轮 i=1，第 2 轮 i=2……第 100 轮 i=100</li><li>之后 i=101，条件 101 <= 100 不成立，<b>循环结束</b></li><li>拿不准就先把 i 输出来看看</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>累加器模式</h2><ul class="points"><li>sum 从 0 开始，每轮把 i 加进去</li><li><code>sum = sum + i</code> 读作"把 i 加进 sum"</li></ul><pre>int sum = 0;
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>累加器模式</h2><ul class="points"><li>sum 从 0 开始，每轮把 i 加进去</li><li><code>sum = sum + i</code> 读作"把 i 加进 sum"</li></ul><pre>int sum = 0;
 for (int i = 1; i &lt;= 100; i++) {
     sum = sum + i;
 }
-cout &lt;&lt; sum;   // 5050</pre></section>
+cout &lt;&lt; sum;   // 5050</pre><figure class="figure"><img src="../assets/img/w06-sum.png" alt="把每个数都扔进同一个袋子，最后看总数" width="1100" loading="lazy"><figcaption>把每个数都扔进同一个袋子，最后看总数</figcaption></figure></section>
 <section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>求 1 + 2 + … + 100 的和</li><li>再求 1~100 所有偶数之和</li><li>输出中间的 sum，看它一轮轮长大</li></ul><div class="box"><span class="lb">提示</span>偶数和不用 if：让 i 从 2 开始，每次加 2（i += 2）就行。</div></section>
 <section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>循环解决一切重复劳动</li><li>for（起点；条件；更新）</li><li>累加器：sum = sum + i</li></ul><div class="box"><span class="lb">下节预告</span>第 7 周《while 循环》</div></section>
 <script>

@@ -49,7 +49,7 @@
 <section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>if 条件为真才执行</li><li>if-else 两条路必走其一</li><li>== 是判断，= 是赋值</li></ul></section>
 <section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>会用 else if 处理多档情况</li><li>会用 && || ! 组合条件</li><li>了解 switch（拓展）</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>if-else 不够用了</h2><ul class="points"><li>成绩等级有 A / B / C / D 四档</li><li>一层 if-else 只能二选一</li><li>需要"如果…再否则如果…"——多分支</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>else if：从上往下排好队</h2><ul class="points"><li>从上往下依次判断，<b>命中一个就停</b></li><li>顺序不能乱：范围从大到小（或从小到大）排</li><li>最后的 else 兜底</li></ul><pre>if (score &gt;= 90) {
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>else if：从上往下排好队</h2><ul class="points"><li>从上往下依次判断，<b>命中一个就停</b></li><li>顺序不能乱：范围从大到小（或从小到大）排</li><li>最后的 else 兜底</li></ul><pre>if (score &gt;= 90) {
     cout &lt;&lt; &quot;A&quot;;
 } else if (score &gt;= 80) {
     cout &lt;&lt; &quot;B&quot;;
@@ -57,7 +57,7 @@
     cout &lt;&lt; &quot;C&quot;;
 } else {
     cout &lt;&lt; &quot;D&quot;;
-}</pre></section>
+}</pre><figure class="figure"><img src="../assets/img/w05-filter.png" alt="从上往下逐个判断，命中哪条走哪条" width="1100" loading="lazy"><figcaption>从上往下逐个判断，命中哪条走哪条</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>逻辑运算符：组合条件</h2><ul class="points"><li><code>&amp;&amp;</code> 并且：两个条件都要真</li><li><code>||</code> 或者：有一个真就行</li><li><code>!</code> 取反：真假颠倒</li><li>例：<code>score >= 60 &amp;&amp; score &lt; 80</code></li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>switch：按"值"分流</h2><ul class="points"><li>适合按选项数字分流，比如游戏菜单</li><li><code>case</code> 和 <code>break</code> 成对出现，忘了 break 会"穿"到下一格</li></ul><pre>switch (choice) {
     case 1: cout &lt;&lt; &quot;开始游戏&quot;; break;

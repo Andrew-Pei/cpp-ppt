@@ -48,7 +48,7 @@
 <section class="slide cover"><div class="rule"></div><h1>变量与输入输出</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 2 周 / 16 周</div></section>
 <section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li><code>cout &lt;&lt; "你好"</code> 可以输出文字</li><li>写完按 F11 编译并运行</li><li>每条语句结尾有分号</li></ul></section>
 <section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解变量是什么</li><li>认识 int / double / char 三种类型</li><li>会定义变量，会用 cin 读输入</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>变量是一个盒子</h2><ul class="points"><li>内存里的一只<b>贴了名字的盒子</b></li><li>盒子的大小由类型决定</li><li>里面的数据随时可以换</li></ul></section>
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>变量是一个盒子</h2><ul class="points"><li>内存里的一只<b>贴了名字的盒子</b></li><li>盒子的大小由类型决定</li><li>里面的数据随时可以换</li></ul><figure class="figure"><img src="../assets/img/w02-box.png" alt="变量就是贴了名字的盒子，用来装数据" width="1100" loading="lazy"><figcaption>变量就是贴了名字的盒子，用来装数据</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>三种常用类型</h2><ul class="points"><li><code>int</code> 整数 · <code>double</code> 小数 · <code>char</code> 单个字符</li><li>char 用单引号，比如 <code>'A'</code></li><li>先声明类型和名字，再用它</li></ul><pre>int    age   = 13;
 double score = 98.5;
 char   grade = 'A';</pre><div class="box"><span class="lb">提示</span>整段文字（string）在线判题系统暂时不支持，练习时用整数、小数和单个字符就够了。</div></section>
@@ -58,8 +58,8 @@ int b = a + 3;  // b = 13</pre></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>命名规则</h2><ul class="points"><li>只能用字母、数字、下划线，<b>不能数字开头</b></li><li>见名知意：<code>age</code> 好懂，<code>a1</code> 天书</li><li>区分大小写：<code>Age</code> 和 <code>age</code> 是两只盒子</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>cout：程序向屏幕说话</h2><ul class="points"><li><code>&lt;&lt;</code> 像链条，可以一直接下去</li><li>文字加双引号，数字直接写</li><li><code>endl</code> 表示换到下一行</li></ul><pre>cout &lt;&lt; "我今年";
 cout &lt;&lt; 13 &lt;&lt; "岁" &lt;&lt; endl;</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>cin：程序听用户讲话</h2><ul class="points"><li>程序会<b>停下来等你输入</b>，按回车继续</li><li>注意方向：输出是 &lt;&lt;，输入是 &gt;&gt;</li><li>cin 会自动把输入存进变量</li></ul><pre>int age;
-cin &gt;&gt; age;</pre></section>
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>cin：程序听用户讲话</h2><ul class="points"><li>程序会<b>停下来等你输入</b>，按回车继续</li><li>注意方向：输出是 &lt;&lt;，输入是 &gt;&gt;</li><li>cin 会自动把输入存进变量</li></ul><pre>int age;
+cin &gt;&gt; age;</pre><figure class="figure"><img src="../assets/img/w02-io.png" alt="cout 往屏幕送，cin 从键盘收" width="1100" loading="lazy"><figcaption>cout 往屏幕送，cin 从键盘收</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>完整例子：成绩播报</h2><ul class="points"><li>cin 一次也能读多个数据，用空格隔开输入</li></ul><pre>int age;
 double score;
 cin &gt;&gt; age &gt;&gt; score;

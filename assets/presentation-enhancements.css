@@ -38,3 +38,40 @@
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .slide .frag { transform: none; }
 }
+
+/* 图文两栏：插图站右侧，文字留在左侧，避免上下堆叠把版面挤满 */
+.slide.has-figure.active {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  column-gap: 3.6vw;
+  align-content: center;
+  align-items: start;
+}
+.slide.has-figure.active > * { grid-column: 1; }
+.slide.has-figure.active > .figure {
+  grid-column: 2;
+  grid-row: 1 / span 40;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  margin: 0;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.figure figcaption {
+  margin-top: .9rem;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .slide.has-figure.active { display: flex; }
+  .figure img { max-height: 32vh; }
+}

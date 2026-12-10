@@ -49,9 +49,9 @@
 <section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡排序：相邻比较、交换</li><li>交换必须借临时变量</li></ul></section>
 <section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>认识 char 类型</li><li>理解 ASCII 码</li><li>会做字符运算与判断</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>字符用单引号</h2><ul class="points"><li><code>char c = 'A';</code> 一个 char 只存<b>一个</b>字符</li><li>单引号是字符，双引号是整段文字</li><li><code>'A'</code> 和 <code>"A"</code> 类型不同，别混用</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>字符其实是整数</h2><ul class="points"><li>内存里每个字符都对应一个 <b>ASCII 码</b></li><li><code>'A'</code> 是 65，<code>'B'</code> 是 66……依次加 1</li><li><code>'a'</code> 是 97，<code>'0'</code> 是 48</li><li>所以字符也能参与加减和比较</li></ul><pre>char c = 'A';
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>字符其实是整数</h2><ul class="points"><li>内存里每个字符都对应一个 <b>ASCII 码</b></li><li><code>'A'</code> 是 65，<code>'B'</code> 是 66……依次加 1</li><li><code>'a'</code> 是 97，<code>'0'</code> 是 48</li><li>所以字符也能参与加减和比较</li></ul><pre>char c = 'A';
 cout &lt;&lt; c;       // A
-cout &lt;&lt; (int)c;  // 65</pre></section>
+cout &lt;&lt; (int)c;  // 65</pre><figure class="figure"><img src="../assets/img/w12-ascii.png" alt="字符背后其实是一个整数" width="1100" loading="lazy"><figcaption>字符背后其实是一个整数</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>大小写相差 32</h2><ul class="points"><li>小写字母比对应的大写字母大 32</li><li><code>'a' - 'A'</code> 等于 32</li><li>小写转大写：<code>c = c - 32;</code></li><li>大写转小写：<code>c = c + 32;</code></li></ul><pre>char c = 'd';
 c = c - 32;   // 'D'
 cout &lt;&lt; c;</pre></section>

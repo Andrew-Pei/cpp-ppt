@@ -48,17 +48,17 @@
 <section class="slide cover"><div class="rule"></div><h1>while 循环：<br>条件不满足就继续</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 7 周 / 16 周</div></section>
 <section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>for 三要素：起点、条件、更新</li><li>累加器 sum = sum + i</li><li>拿不准就输出中间值</li></ul></section>
 <section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>掌握 while 和 do-while</li><li>学会预防死循环</li><li>知道 for 和 while 怎么选</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>while：先判断，再干活</h2><ul class="points"><li>条件为真就一直做，为假就停</li><li>循环体里必须有让条件变化的语句（这里的 n++）</li></ul><pre>int n = 1;
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>while：先判断，再干活</h2><ul class="points"><li>条件为真就一直做，为假就停</li><li>循环体里必须有让条件变化的语句（这里的 n++）</li></ul><pre>int n = 1;
 while (n &lt;= 5) {
     cout &lt;&lt; n &lt;&lt; &quot; &quot;;
     n++;
-}</pre></section>
+}</pre><figure class="figure"><img src="../assets/img/w07-while.png" alt="先问条件，成立才进去，做完再回来问一次" width="1100" loading="lazy"><figcaption>先问条件，成立才进去，做完再回来问一次</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>do-while：先干一次再说</h2><ul class="points"><li>先执行一轮，再判断条件，<b>至少跑一次</b></li><li>适合"必须先问一次"的场景，比如输密码</li></ul><pre>int pw;
 do {
     cout &lt;&lt; &quot;请输入密码:&quot;;
     cin &gt;&gt; pw;
 } while (pw != 1234);</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>死循环：程序停不下来</h2><ul class="points"><li>条件永远为真 → 循环永远不结束</li><li>对策：循环体内<b>必须有让条件变化的语句</b></li><li>不小心死循环了：Ctrl + C 强制停止</li></ul></section>
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>死循环：程序停不下来</h2><ul class="points"><li>条件永远为真 → 循环永远不结束</li><li>对策：循环体内<b>必须有让条件变化的语句</b></li><li>不小心死循环了：Ctrl + C 强制停止</li></ul><figure class="figure"><img src="../assets/img/w07-loop.png" alt="条件一直不变，程序就永远出不来" width="1100" loading="lazy"><figcaption>条件一直不变，程序就永远出不来</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>数位分离：一位一位处理</h2><ul class="points"><li><code>n % 10</code> 取出个位，<code>n / 10</code> 去掉个位</li><li>配合 while 反复做，就能从低位到高位逐位处理</li><li>例：<code>n = 1234</code>，依次取出 4、3、2、1</li></ul><pre>while (n &gt; 0) {
     cout &lt;&lt; n % 10 &lt;&lt; &quot; &quot;;
     n = n / 10;

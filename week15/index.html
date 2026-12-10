@@ -50,12 +50,12 @@
 <section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>掌握枚举法</li><li>用枚举解决经典问题</li><li>把本学期知识综合起来用</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>枚举：全都试一遍</h2><ul class="points"><li>答案不知道是几？把范围内每个可能都拿去检验</li><li>计算机不怕重复，怕的是漏——枚举最不容易漏</li><li>枚举 + if 筛选，是最稳妥的解题套路</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>枚举四步</h2><ul class="points"><li><b>定范围</b>：可能的值从几到几</li><li><b>逐个试</b>：用 for 循环遍历每个可能</li><li><b>筛条件</b>：用 if 判断哪个符合要求</li><li><b>输出</b>：符合的就输出</li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>例一：鸡兔同笼</h2><ul class="points"><li>已知总头数 tou、总脚数 jiao，求鸡和兔各几只</li><li>枚举鸡的只数，兔子 = 总头数 − 鸡</li><li>检验：鸡脚 + 兔脚 是否等于总脚数</li></ul><pre>for (int ji = 0; ji &lt;= tou; ji++) {
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>例一：鸡兔同笼</h2><ul class="points"><li>已知总头数 tou、总脚数 jiao，求鸡和兔各几只</li><li>枚举鸡的只数，兔子 = 总头数 − 鸡</li><li>检验：鸡脚 + 兔脚 是否等于总脚数</li></ul><pre>for (int ji = 0; ji &lt;= tou; ji++) {
     int tu = tou - ji;
     if (ji * 2 + tu * 4 == jiao) {
         cout &lt;&lt; ji &lt;&lt; " " &lt;&lt; tu;
     }
-}</pre></section>
+}</pre><figure class="figure"><img src="../assets/img/w15-cage.png" alt="一个个数往里试，试到符合条件为止" width="1100" loading="lazy"><figcaption>一个个数往里试，试到符合条件为止</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>例二：水仙花数</h2><ul class="points"><li>三位数，各位数字的立方和等于它本身，如 153</li><li>枚举 100~999，用 <code>/</code> 和 <code>%</code> 拆出百、十、个位</li></ul><pre>for (int n = 100; n &lt;= 999; n++) {
     int a = n / 100;
     int b = n / 10 % 10;

@@ -53,7 +53,7 @@ for (int i = 1; i &lt; n; i++) {
     if (a[i] &gt; mx) mx = a[i];
 }</pre></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>查找：逐个比对</h2><ul class="points"><li>从头到尾比一遍，找到就记下位置</li><li>没找到也要输出"不存在"——这也是结果</li><li>找到后可以 break 提前结束</li><li>倒序遍历：<code>for (int i = n-1; i &gt;= 0; i--)</code></li></ul></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>冒泡排序：大的往后沉</h2><ul class="points"><li>相邻两个比一比，顺序不对就交换</li><li>每一轮下来，最大的"冒"到末尾</li><li>重复 n-1 轮，全部有序</li></ul><pre>for (int i = 0; i &lt; n - 1; i++) {
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>冒泡排序：大的往后沉</h2><ul class="points"><li>相邻两个比一比，顺序不对就交换</li><li>每一轮下来，最大的"冒"到末尾</li><li>重复 n-1 轮，全部有序</li></ul><pre>for (int i = 0; i &lt; n - 1; i++) {
     for (int j = 0; j &lt; n - 1 - i; j++) {
         if (a[j] &lt; a[j+1]) {   // &lt; 降序
             int t = a[j];
@@ -61,7 +61,7 @@ for (int i = 1; i &lt; n; i++) {
             a[j+1] = t;
         }
     }
-}</pre></section>
+}</pre><figure class="figure"><img src="../assets/img/w11-sort.png" alt="相邻两个比大小，大的往右挪" width="1100" loading="lazy"><figcaption>相邻两个比大小，大的往右挪</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>交换要借临时变量</h2><ul class="points"><li>直接 a[j] = a[j+1] 会把原值冲掉</li><li>先把 a[j] 存进 t，再互换，像两个杯子倒水要第三个杯子</li></ul></section>
 <section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入 10 个成绩，从高到低排序输出</li><li>指出第一名和最后一名</li><li>在排序前先输出一遍，对比排序后</li></ul><div class="box"><span class="lb">提示</span>从高到低（降序）就让前面的"小"往后换：比较条件写 a[j] < a[j+1]。排序后 a[0] 是第一名。</div></section>
 <section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡 = 相邻比较、交换</li><li>交换必须借临时变量</li></ul><div class="box"><span class="lb">下节预告</span>第 12 周《字符与 ASCII》</div></section>
