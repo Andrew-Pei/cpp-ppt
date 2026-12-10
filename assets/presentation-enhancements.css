@@ -10,6 +10,19 @@
 @media (hover: none) {
   .codebox .copybtn { opacity: 1; }
 }
+/* 逐条出现：未揭示的要点先占好位置，避免翻页时版面跳动。 */
+.slide .frag {
+  animation: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .32s ease, transform .32s ease;
+}
+.slide .frag.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .slide .frag { transform: none; }
 }
