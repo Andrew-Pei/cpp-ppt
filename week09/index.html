@@ -54,7 +54,7 @@
     }
     cout &lt;&lt; endl;
 }
-// 输出 3 行 5 列的星号矩形</pre><figure class="figure"><img src="../assets/img/w09-nest.png" alt="外层管行，内层管列" width="1100" loading="lazy"><figcaption>外层管行，内层管列</figcaption></figure></section>
+// 输出 3 行 5 列的星号矩形</pre><figure class="figure"><img src="../assets/img/w09-nest.png" alt="外层管行，内层管列" width="1100" decoding="async"><figcaption>外层管行，内层管列</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>改一改，三角形出来了</h2><ul class="points"><li>每行星号个数 = 行号</li><li>只改内层的条件：<code>j &lt;= i</code></li><li>第 1 行 1 个星，第 2 行 2 个……</li></ul></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>break 与 continue</h2><ul class="points"><li><code>break</code>：立刻跳出<b>整个</b>循环</li><li><code>continue</code>：跳过本轮，直接进入下一轮</li><li>看输出验证区别</li></ul><pre>for (int i = 1; i &lt;= 10; i++) {
     if (i == 5) break;        // 到 5 直接停

@@ -55,7 +55,7 @@
     if (ji * 2 + tu * 4 == jiao) {
         cout &lt;&lt; ji &lt;&lt; " " &lt;&lt; tu;
     }
-}</pre><figure class="figure"><img src="../assets/img/w15-cage.png" alt="一个个数往里试，试到符合条件为止" width="1100" loading="lazy"><figcaption>一个个数往里试，试到符合条件为止</figcaption></figure></section>
+}</pre><figure class="figure"><img src="../assets/img/w15-cage.png" alt="一个个数往里试，试到符合条件为止" width="1100" decoding="async"><figcaption>一个个数往里试，试到符合条件为止</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>例二：水仙花数</h2><ul class="points"><li>三位数，各位数字的立方和等于它本身，如 153</li><li>枚举 100~999，用 <code>/</code> 和 <code>%</code> 拆出百、十、个位</li></ul><pre>for (int n = 100; n &lt;= 999; n++) {
     int a = n / 100;
     int b = n / 10 % 10;

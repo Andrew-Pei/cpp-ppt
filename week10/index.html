@@ -51,7 +51,7 @@
 <section class="slide"><div class="kicker">知识讲解</div><h2>50 个成绩怎么办？</h2><ul class="points"><li>定义 50 个变量？s1、s2……s50，荒唐</li><li>数组：一排<b>编了号</b>的盒子，一个名字全搞定</li><li>编号叫"下标"</li></ul></section>
 <section class="slide has-figure"><div class="kicker">知识讲解</div><h2>定义与下标：从 0 开始！</h2><ul class="points"><li>第一个是 a[0]，<b>最后一个</b>是 a[4]，不是 a[5]</li><li>长度 5 的数组，下标只能是 0~4</li></ul><pre>int a[5] = {90, 85, 77, 60, 100};
 cout &lt;&lt; a[0];   // 90 —— 第一个！
-cout &lt;&lt; a[4];   // 100 —— 最后一个</pre><figure class="figure"><img src="../assets/img/w10-array.png" alt="一排连续的格子，下标从 0 开始" width="1100" loading="lazy"><figcaption>一排连续的格子，下标从 0 开始</figcaption></figure></section>
+cout &lt;&lt; a[4];   // 100 —— 最后一个</pre><figure class="figure"><img src="../assets/img/w10-array.png" alt="一排连续的格子，下标从 0 开始" width="1100" decoding="async"><figcaption>一排连续的格子，下标从 0 开始</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>数组 + 循环 = 黄金搭档</h2><ul class="points"><li>输入、输出、求和，一遍循环全搞定</li><li><code>i &lt; n</code> 是最常用的遍历条件</li></ul><pre>int a[10];
 for (int i = 0; i &lt; 10; i++) {
     cin &gt;&gt; a[i];

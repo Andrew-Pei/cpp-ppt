@@ -61,7 +61,7 @@ for (int i = 1; i &lt; n; i++) {
             a[j+1] = t;
         }
     }
-}</pre><figure class="figure"><img src="../assets/img/w11-sort.png" alt="相邻两个比大小，大的往右挪" width="1100" loading="lazy"><figcaption>相邻两个比大小，大的往右挪</figcaption></figure></section>
+}</pre><figure class="figure"><img src="../assets/img/w11-sort.png" alt="相邻两个比大小，大的往右挪" width="1100" decoding="async"><figcaption>相邻两个比大小，大的往右挪</figcaption></figure></section>
 <section class="slide"><div class="kicker">知识讲解</div><h2>交换要借临时变量</h2><ul class="points"><li>直接 a[j] = a[j+1] 会把原值冲掉</li><li>先把 a[j] 存进 t，再互换，像两个杯子倒水要第三个杯子</li></ul></section>
 <section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入 10 个成绩，从高到低排序输出</li><li>指出第一名和最后一名</li><li>在排序前先输出一遍，对比排序后</li></ul><div class="box"><span class="lb">提示</span>从高到低（降序）就让前面的"小"往后换：比较条件写 a[j] < a[j+1]。排序后 a[0] 是第一名。</div></section>
 <section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡 = 相邻比较、交换</li><li>交换必须借临时变量</li></ul><div class="box"><span class="lb">下节预告</span>第 12 周《字符与 ASCII》</div></section>
